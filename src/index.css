@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-container-lowest: #050505;
+  --color-surface-container-low: #0f0f0f;
+  --color-surface-container: #141414;
+  --color-surface-container-high: #1a1a1a;
+  --color-surface-container-highest: #222222;
+  --color-surface-bright: #2d2d2d;
+  
+  --color-primary: #7b2fbe;
+  --color-primary-container: #5e2294;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffffff;
+  
+  --color-secondary: #00d97a;
+  --color-secondary-container: #00a65d;
+  --color-on-secondary: #050505;
+  --color-on-secondary-container: #ffffff;
+
+  --color-tertiary: #ffffff;
+  --color-tertiary-container: #e0e0e0;
+  --color-on-tertiary: #050505;
+  --color-on-tertiary-container: #050505;
+  
+  --color-on-surface-variant: #a0a0a0;
+  --color-outline-variant: #333333;
+  
+  --color-error: #ff3b30;
+
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-body antialiased selection:bg-primary selection:text-on-primary;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline uppercase tracking-tight;
+  }
+}
+
+.kinetic-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
+
+.glass-effect {
+  @apply backdrop-blur-[24px] bg-surface-container-highest/60;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-surface-container-lowest);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-surface-bright;
+}
+
+.ambient-glow-primary {
+  box-shadow: 0 0 40px -5px rgba(255, 179, 174, 0.1);
+}
+
+.ambient-glow-secondary {
+  box-shadow: 0 0 40px -5px rgba(173, 199, 255, 0.1);
+}
+
+.tactical-chip {
+  @apply bg-surface-container-highest relative pl-4 py-1 pr-3 flex items-center;
+}
+
+.tactical-chip::before {
+  content: '';
+  @apply absolute left-0 top-0 bottom-0 w-1 bg-tertiary;
+}
+
+.ghost-border {
+  @apply border border-outline-variant/15;
+}
